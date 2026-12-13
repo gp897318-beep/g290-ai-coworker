@@ -16,6 +16,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: one line, 1-120 characters, no surrounding whitespace.
+    assert ENTRY == ENTRY.strip() and "\n" not in ENTRY
     assert 1 <= len(ENTRY) <= 120, len(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
